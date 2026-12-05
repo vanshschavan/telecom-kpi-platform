@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+airflow/logs/
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
