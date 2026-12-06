@@ -3,6 +3,7 @@
 # Run:  python -m ingestion.load
 
 import argparse
+from curses import raw
 from pathlib import Path
 
 import pandas as pd
@@ -49,3 +50,25 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+#Query1
+SELECT count(*) AS total_rows,
+       count(DISTINCT cell_id) AS cells,
+       min(reading_ts) AS first_reading,
+       max(reading_ts) AS last_reading
+FROM raw.kpi_readings;
+
+#Query2
+SELECT count(*) - count(DISTINCT (reading_ts, cell_id)) AS duplicate_rows
+FROM raw.kpi_readings;
+
+#Query3
+SELECT count(*) FILTER (WHERE prb_util_pct IS NULL) AS missing_prb,
+       count(*) FILTER (WHERE latency_ms IS NULL) AS missing_latency
+FROM raw.kpi_readings;
+
+#Query4
+SELECT fault_type, count(*) AS faults
+FROM raw.fault_labels
+GROUP BY fault_type
+ORDER BY faults DESC;

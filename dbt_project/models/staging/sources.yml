@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: cells
+      - name: kpi_readings
+      - name: fault_labels

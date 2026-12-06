@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: dim_cell
+    columns:
+      - name: cell_id
+        data_tests: [unique, not_null]
+
+  - name: fct_cell_kpi_15min
+    columns:
+      - name: reading_ts
+        data_tests: [not_null]
+      - name: cell_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cell')
+              field: cell_id
