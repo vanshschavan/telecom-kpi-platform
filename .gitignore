@@ -10,3 +10,4 @@ airflow/logs/
 .pytest_cache/
 .ipynb_checkpoints/
 *.log
+models/
