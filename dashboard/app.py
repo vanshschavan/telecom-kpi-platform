@@ -40,7 +40,7 @@ overview, alert_tab, drill, score = st.tabs(['Overview', 'Alerts', 'Cell drill-d
 with overview:
     c1, c2, c3 = st.columns(3)
     c1.metric('Cells', readings['cell_id'].nunique())
-    c2.metric('Readings', '{:,}'.format(len(readings)))
+    c2.metric('Readings', f'{len(readings):,}')
     c3.metric('Alerts', len(alerts))
     daily = site_daily.groupby('reading_date')['avg_prb_util_pct'].mean().reset_index()
     st.plotly_chart(px.line(daily, x='reading_date', y='avg_prb_util_pct',

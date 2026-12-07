@@ -11,8 +11,15 @@ import pandas as pd
 from sqlalchemy import text
 
 from db import get_engine
-from ml.detect import (KPIS, badness, baseline_flags, fit_forest, learn_normal,
-                       strangeness, to_alerts)
+from ml.detect import (
+    KPIS,
+    badness,
+    baseline_flags,
+    fit_forest,
+    learn_normal,
+    strangeness,
+    to_alerts,
+)
 
 MODEL_FILE = Path('models/detector.joblib')
 

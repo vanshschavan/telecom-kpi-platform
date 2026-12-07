@@ -57,11 +57,10 @@ def main():
                                labels=['subtle', 'medium', 'obvious'])
         by_subtlety[name] = (100 * f.groupby('subtlety', observed=False)['found'].mean()).round(1)
 
-    report = 'EVALUATION {} to {}\n\n{}\n\nFAULTS CAUGHT (%) BY HOW SUBTLE THE FAULT WAS\n{}'.format(
-        args.start, args.end, pd.DataFrame(overall).to_string(), pd.DataFrame(by_subtlety).to_string())
+    report = f'EVALUATION {args.start} to {args.end}\n\n{pd.DataFrame(overall).to_string()}\n\nFAULTS CAUGHT (%) BY HOW SUBTLE THE FAULT WAS\n{pd.DataFrame(by_subtlety).to_string()}'
     print(report)
     Path('docs').mkdir(exist_ok=True)
-    Path('docs/results_{}_to_{}.txt'.format(args.start, args.end)).write_text(report, encoding='utf-8')
+    Path(f'docs/results_{args.start}_to_{args.end}.txt').write_text(report, encoding='utf-8')
 
 
 if __name__ == '__main__':

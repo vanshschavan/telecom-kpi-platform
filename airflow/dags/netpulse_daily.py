@@ -3,8 +3,9 @@
 
 from datetime import datetime, timedelta
 
-from airflow import DAG
 from airflow.operators.bash import BashOperator
+
+from airflow import DAG
 
 PROJECT = '/opt/airflow/project'
 PY = '/home/airflow/pipeline-venv/bin/python'
