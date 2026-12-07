@@ -16,3 +16,15 @@ SELECT count(*) FROM marts.fct_cell_kpi_15min;
 
 --after above step--
 SELECT * FROM marts.mart_site_health_daily ORDER BY pct_intervals_congested DESC LIMIT 10;
+
+--step 6.6--
+SELECT detector, cell_id, alert_start, alert_end, n_flagged, top_kpis
+FROM ml.alerts
+WHERE detector = 'isolation_forest'
+ORDER BY alert_start
+LIMIT 20;
+
+--after the above step; run each step individually--
+SELECT * FROM staging.stg_fault_labels WHERE cell_id = 'MUM0001' ORDER BY start_ts;
+
+SELECT count(*) FROM raw.kpi_readings;

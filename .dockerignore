@@ -1,0 +1,8 @@
+.venv
+.git
+data
+models
+dbt_project/target
+dbt_project/logs
+airflow/logs
+__pycache__
