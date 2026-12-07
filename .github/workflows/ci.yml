@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: netpulse
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: netpulse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U netpulse -d netpulse"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: netpulse
+      POSTGRES_PASSWORD: ci_password
+      POSTGRES_DB: netpulse
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt ruff
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Create database tables
+        run: PGPASSWORD=ci_password psql -h localhost -U netpulse -d netpulse -f sql/init/01_schema.sql
+
+      - name: Generate a small dataset
+        run: python -m simulator.generate --start 2026-11-01 --days 7 --cells 20 --seed 42
+
+      - name: Load into Postgres
+        run: python -m ingestion.load --raw-dir data/raw
+
+      - name: dbt run and test
+        run: |
+          python run_dbt.py run
+          python run_dbt.py test
+
+      - name: Train and score (smoke test)
+        run: |
+          python -m ml.run train --start 2026-11-01 --end 2026-11-05
+          python -m ml.run score --start 2026-11-05 --end 2026-11-08
